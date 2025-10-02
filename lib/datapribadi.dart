@@ -38,11 +38,12 @@ class FormPendaftaranScreen extends StatelessWidget {
 
       // body form
       body: SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: 80), // biar konten tidak ketutup
+        padding: const EdgeInsets.only(bottom: 100),
         child: Column(
           children: [
             // Header Formulir
             Container(
+              width: double.infinity,
               padding: const EdgeInsets.all(16),
               decoration: const BoxDecoration(
                 color: Color(0xFF4F6C7A),
@@ -67,15 +68,18 @@ class FormPendaftaranScreen extends StatelessWidget {
                     style: TextStyle(color: Colors.white70, fontSize: 12),
                   ),
                   const SizedBox(height: 10),
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
-                    decoration: BoxDecoration(
-                        color: Colors.white24,
-                        borderRadius: BorderRadius.circular(20)),
-                    child: const Text(
-                      "1 dari 5",
-                      style: TextStyle(color: Colors.white, fontSize: 12),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 4, horizontal: 12),
+                      decoration: BoxDecoration(
+                          color: Colors.white24,
+                          borderRadius: BorderRadius.circular(20)),
+                      child: const Text(
+                        "1 dari 5",
+                        style: TextStyle(color: Colors.white, fontSize: 12),
+                      ),
                     ),
                   )
                 ],
@@ -85,7 +89,7 @@ class FormPendaftaranScreen extends StatelessWidget {
             // Tab Navigasi
             Container(
               color: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 16),
+              padding: const EdgeInsets.symmetric(vertical: 14),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
@@ -106,7 +110,7 @@ class FormPendaftaranScreen extends StatelessWidget {
               child: Card(
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12)),
-                elevation: 1,
+                elevation: 2,
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
@@ -149,7 +153,7 @@ class FormPendaftaranScreen extends StatelessWidget {
                         _inputField("Nama Lengkap"),
                         _inputField("NIK"),
                         _inputField("Tempat Lahir"),
-                        _inputField("Tanggal lahir"),
+                        _inputField("Tanggal Lahir"),
                       ]),
                 ),
               ),
@@ -176,7 +180,7 @@ class FormPendaftaranScreen extends StatelessWidget {
                 // Tombol Sebelumnya
                 Container(
                   padding:
-                      const EdgeInsets.symmetric(vertical: 12, horizontal: 24),
+                      const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: Colors.grey.shade300),
@@ -206,7 +210,7 @@ class FormPendaftaranScreen extends StatelessWidget {
             ),
             const SizedBox(height: 10),
 
-            // Tombol Selanjutnya (sendiri di bawah)
+            // Tombol Selanjutnya
             Align(
               alignment: Alignment.centerRight,
               child: Container(
@@ -253,34 +257,43 @@ class FormPendaftaranScreen extends StatelessWidget {
     );
   }
 
-  Widget _inputField(String hint) {
+  Widget _inputField(String label) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: TextFormField(
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle: const TextStyle(color: Colors.grey),
-          filled: true,
-          fillColor: Colors.white,
-          contentPadding:
-              const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: BorderSide(color: Colors.grey.shade300),
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+              color: Colors.black87,
+            ),
           ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: BorderSide(color: Colors.grey.shade300),
+          const SizedBox(height: 6),
+          TextFormField(
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: Colors.white,
+              contentPadding:
+                  const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(color: Colors.grey.shade300),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(color: Colors.grey.shade300),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: const BorderSide(color: Colors.blue, width: 1.5),
+              ),
+            ),
           ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: Colors.blue, width: 1.5),
-          ),
-        ),
+        ],
       ),
     );
   }
 }
-
-
-//ini adalah komen
